@@ -1,0 +1,204 @@
+<!-- PMRC | Website Under Maintenance (full-screen) -->
+<div id="pm-maintenance" role="status" aria-live="polite">
+
+  <style>
+    #pm-maintenance {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-sizing: border-box;
+      overflow-y: auto;
+      background: #0D2145;
+      color: #ffffff;
+      font-family: inherit;
+      text-align: center;
+    }
+
+    #pm-maintenance .pm-maintenance-box {
+      width: min(100%, 720px);
+      margin: auto;
+    }
+
+    /* Logo replaces the old SVG mark */
+    #pm-maintenance .pm-logo {
+      display: block;
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 24px;
+      object-fit: contain;
+    }
+
+    #pm-maintenance .pm-eyebrow {
+      margin: 0 0 14px;
+      color: #E87722;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    #pm-maintenance h1 {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    #pm-maintenance h1 span {
+      display: block;
+      color: #E87722;
+    }
+
+    #pm-maintenance .pm-divider {
+      width: 64px;
+      height: 3px;
+      margin: 22px auto 24px;
+      background: #E87722;
+      border-radius: 999px;
+    }
+
+    #pm-maintenance .pm-message {
+      max-width: 600px;
+      margin: 0 auto;
+      color: #d7dde7;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    #pm-maintenance .pm-message + .pm-message {
+      margin-top: 14px;
+    }
+
+    #pm-maintenance .pm-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 28px;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e3e8f0;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    #pm-maintenance .pm-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #E87722;
+      flex-shrink: 0;
+      animation: pm-pulse 2s ease-in-out infinite;
+    }
+
+    #pm-maintenance .pm-contact {
+      margin-top: 26px;
+      color: #b9c2cf;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    #pm-maintenance .pm-contact a {
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    #pm-maintenance .pm-footer {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+    #pm-maintenance .pm-footer strong {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    #pm-maintenance .pm-footer span {
+      color: #b9c2cf;
+    }
+
+    @keyframes pm-pulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50%      { opacity: 1;   transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #pm-maintenance .pm-status-dot { animation: none; }
+    }
+
+    @media (max-width: 480px) {
+      #pm-maintenance { padding: 20px 16px; }
+      #pm-maintenance .pm-logo { width: 68px; height: 68px; }
+    }
+  </style>
+
+  <div class="pm-maintenance-box">
+
+    <img
+      class="pm-logo"
+      src="https://ik.imagekit.io/pmrc/assets/logo/council/council-logo.png"
+      alt="Penta Minds Research Council logo"
+      width="84"
+      height="84">
+
+    <p class="pm-eyebrow">Penta Minds Research Council</p>
+
+    <h1>
+      Maintenance
+      <span>In Progress</span>
+    </h1>
+
+    <div class="pm-divider"></div>
+
+    <p class="pm-message">
+      The Council's digital platform is temporarily unavailable while we
+      carry out scheduled maintenance and infrastructure updates.
+    </p>
+    <p class="pm-message">
+      Access will resume once the work is complete. Thank you for your
+      patience and continued interest in the Council's work.
+    </p>
+
+    <div class="pm-status">
+      <span class="pm-status-dot" aria-hidden="true"></span>
+      Scheduled maintenance in progress
+    </div>
+
+    <p class="pm-contact">
+      For urgent enquiries, write to
+      <a href="mailto:writeus@pentaminds.in">writeus@pentaminds.in</a>
+    </p>
+
+    <div class="pm-footer">
+      <strong>Penta Minds Research Council (PMRC)</strong>
+      <span>Research · Governance · Technology · Responsibility</span>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  document.documentElement.style.overflow = 'hidden';
+
+  window.addEventListener('load', function () {
+    document.body.querySelectorAll(
+      ':scope > *:not(#pm-maintenance)'
+    ).forEach(function (element) {
+      element.style.display = 'none';
+    });
+  });
+</script>

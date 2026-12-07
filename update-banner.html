@@ -1,0 +1,92 @@
+<!-- PMRC | Platform Update notice (top of page, reusable) -->
+<div class="pm-notice" role="status" aria-live="polite">
+
+  <style>
+    .pm-notice {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 24px;
+      background: #0D2145;
+      border-bottom: 2px solid #E87722;
+      color: #ffffff;
+      font-family: inherit;
+    }
+
+    .pm-notice-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .pm-notice-label {
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: #E87722;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .pm-notice-message {
+      color: #e3e8f0;
+    }
+
+    .pm-notice-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .pm-notice .pm-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E87722;
+      animation: pm-notice-pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pm-notice-pulse {
+      0%, 100% { opacity: 0.4; }
+      50%      { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pm-notice .pm-status-dot { animation: none; }
+    }
+
+    @media (max-width: 600px) {
+      .pm-notice { padding: 10px 16px; }
+      .pm-notice-content { justify-content: flex-start; }
+    }
+  </style>
+
+  <div class="pm-notice-content">
+
+    <span class="pm-notice-label">Platform Update</span>
+
+    <span class="pm-notice-message">
+      The Council's digital platform is being updated. Some sections and
+      resources may change as the update progresses.
+    </span>
+
+    <span class="pm-notice-status">
+      <span class="pm-status-dot" aria-hidden="true"></span>
+      Update in progress
+    </span>
+
+  </div>
+
+</div>
